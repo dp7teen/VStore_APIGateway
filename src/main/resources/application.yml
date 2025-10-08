@@ -1,0 +1,54 @@
+spring:
+  application:
+    name: VStore_APIGateway
+
+  cloud:
+    gateway:
+      server:
+        webflux:
+          discovery:
+            locator:
+              enabled: true
+              lower-case-service-id: true
+          routes:
+            - id: PRODUCT-SERVICE
+              uri: lb://VSTORE-PRODUCTSERVICE
+              predicates:
+                - Path=${PRODUCT_SERVICE}
+            - id: PRODUCT-RATE-SERVICE
+              uri: lb://VSTORE-PRODUCTSERVICE
+              predicates:
+                - Path=${PRODUCT_RATE_SERVICE}
+            - id: USER-SERVICE
+              uri: lb://VSTORE-USERSERVICE
+              predicates:
+                - Path=${USER_SERVICE}
+            - id: CART-SERVICE
+              uri: lb://VSTORE-CARTSERVICE
+              predicates:
+                - Path=${CART_SERVICE}
+            - id: ORDER-SERVICE
+              uri: lb://VSTORE-ORDERSERVICE
+              predicates:
+                - Path=${ORDER_SERVICE}
+            - id: PAYMENT-SERVICE
+              uri: lb://VSTORE-ORDERSERVICE
+              predicates:
+                - Path=${PAYMENT_SERVICE}
+
+server:
+  port: ${PORT}
+
+eureka:
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    service-url:
+      defaultZone: ${EUREKA_SERVER}
+
+
+logging:
+  level:
+    org.springframework.cloud.gateway: DEBUG
+    org.springframework.cloud.loadbalancer: DEBUG
+    org.springframework.cloud.netflix.eureka: DEBUG
